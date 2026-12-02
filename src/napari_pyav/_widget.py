@@ -2,11 +2,15 @@ import contextlib
 import threading
 
 import napari
-import sounddevice as sd
 from daio.video import AudioReader, VideoReader
 from magicgui import magicgui
 from napari.layers import Image
 from qtpy import QtCore
+
+try:
+    import sounddevice as sd
+except Exception as e:  # noqa: BLE001 (PortAudio missing (OSError), or no audio system (PortAudioError))
+    sd, _sound_error = None, e  # (the widget still loads, and says so when asked to play)
 
 GLOBAL_STATE = {"audio_stream": None, "playing": False}
 _maxjitter = 10  # frames the viewer may be off from the audio before playback jumps to the viewer's frame
@@ -94,6 +98,9 @@ def _av_widget_function(
     if not image.visible:
         napari.utils.notifications.show_error("The selected video layer is not visible.")
         return
+    if sd is None:
+        napari.utils.notifications.show_error(f"No sound device detected ({_sound_error}).")
+        return
     try:
         audio = AudioReader(video.filename)
     except ValueError as e:
@@ -125,14 +132,19 @@ def _av_widget_function(
             setter.finish(rewind)
             raise sd.CallbackStop
 
-    audio_stream = sd.OutputStream(
-        channels=2,
-        callback=callback,
-        blocksize=_blocksize,
-        samplerate=int(audio.sample_rate * playback_speed),
-        finished_callback=audio.close,
-    )
-    audio_stream.start()
+    try:
+        audio_stream = sd.OutputStream(
+            channels=2,
+            callback=callback,
+            blocksize=_blocksize,
+            samplerate=int(audio.sample_rate * playback_speed),
+            finished_callback=audio.close,
+        )
+        audio_stream.start()
+    except sd.PortAudioError as e:  # e.g. no output device
+        audio.close()
+        napari.utils.notifications.show_error(f"No sound device detected ({e}).")
+        return
     GLOBAL_STATE["audio_stream"] = audio_stream
     _set_playing(True, viewer)
 
