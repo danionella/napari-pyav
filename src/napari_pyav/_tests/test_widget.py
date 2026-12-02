@@ -9,7 +9,7 @@ from .test_reader import _make_video
 
 try:
     import sounddevice as sd
-except OSError:  # PortAudio library missing (e.g. Linux CI)
+except Exception:  # noqa: BLE001 (PortAudio library missing (OSError), or no audio system (PortAudioError), e.g. on CI)
     sd = None
 
 
@@ -46,7 +46,7 @@ class FakeOutputStream:
         return None if stopped else out
 
 
-@pytest.mark.skipif(sd is None, reason="PortAudio library not found")
+@pytest.mark.skipif(sd is None, reason="sounddevice cannot start PortAudio")
 def test_widget_plays_in_sync(make_napari_viewer, tmp_path, monkeypatch, qtbot):
     from napari_pyav import _widget
 
