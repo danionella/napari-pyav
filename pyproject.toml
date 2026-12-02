@@ -1,7 +1,7 @@
 [project]
 name = "napari-pyav"
-version = "0.1.2"
-description = "Fast video reader and video (+sound) player widget for napari."
+version = "0.2.0"
+description = "Fast video reader and video (+sound) player widget for napari, based on daio."
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [{ name = "jlab.berlin" }, { email = "NOSPAM@example.com" }]
@@ -14,16 +14,15 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Image Processing",
 ]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 # no napari or Qt here (napari plugin guidelines): the plugin runs inside the user's napari, with its Qt
-dependencies = ["numpy", "av", "magicgui", "qtpy", "tqdm", "sounddevice"]
+dependencies = ["daio>=1.3", "magicgui", "qtpy", "sounddevice"]
 
 [project.optional-dependencies]
 all = ["napari[all]"]   # pip install napari-pyav[all]: napari with its default Qt backend
