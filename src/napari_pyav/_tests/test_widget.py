@@ -1,3 +1,5 @@
+import threading
+
 import numpy as np
 import pytest
 
@@ -26,14 +28,22 @@ class FakeOutputStream:
         self.finished_callback()
 
     def block(self):
-        """Run the callback once; returns the samples played, or None when playback stopped."""
+        """Run the callback once, in another thread (as PortAudio does); returns the samples played, or None when
+        playback stopped."""
         out = np.full((self.blocksize, self.channels), np.nan, np.float32)
-        try:
-            self.callback(out, self.blocksize, None, None)
-        except sd.CallbackStop:
-            self.finished_callback()
-            return None
-        return out
+        stopped = []
+
+        def run():
+            try:
+                self.callback(out, self.blocksize, None, None)
+            except sd.CallbackStop:
+                self.finished_callback()
+                stopped.append(True)
+
+        thread = threading.Thread(target=run)
+        thread.start()
+        thread.join()
+        return None if stopped else out
 
 
 @pytest.mark.skipif(sd is None, reason="PortAudio library not found")
@@ -51,6 +61,8 @@ def test_widget_plays_in_sync(make_napari_viewer, tmp_path, monkeypatch, qtbot):
 
     widget(image=layer, viewer=viewer, rewind=True)
     assert _widget.GLOBAL_STATE["playing"] and not widget.volume_dB.enabled and widget.call_button.enabled
+    napari_play = viewer.window._qt_viewer.dims.slider_widgets[0].play_button
+    assert not napari_play.isEnabled()  # napari's own playback is off while the widget plays
     stream = FakeOutputStream.last
     for i in range(10):
         assert not np.isnan(stream.block()).any()
@@ -62,5 +74,6 @@ def test_widget_plays_in_sync(make_napari_viewer, tmp_path, monkeypatch, qtbot):
     assert viewer.dims.current_step[0] == 40
     while stream.block() is not None:
         pass
-    assert not _widget.GLOBAL_STATE["playing"] and widget.volume_dB.enabled
+    qtbot.waitUntil(lambda: not _widget.GLOBAL_STATE["playing"])
+    assert widget.volume_dB.enabled and napari_play.isEnabled()
     qtbot.waitUntil(lambda: viewer.dims.current_step[0] == 0)  # rewound at the end
