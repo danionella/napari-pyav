@@ -7,7 +7,7 @@
 [![tests](https://github.com/danionella/napari-pyav/workflows/tests/badge.svg)](https://github.com/danionella/napari-pyav/actions)
 [![napari hub](https://img.shields.io/endpoint?url=https://api.napari-hub.org/shields/napari-pyav)](https://napari-hub.org/plugins/napari-pyav)
 
-A [napari] plugin for fast video reading, frame-accurate seeking and a widget to play videos with sound. Based on [PyAV](https://github.com/PyAV-Org/PyAV) and [sounddevice](https://github.com/spatialaudio/python-sounddevice).
+A [napari] plugin for fast video reading, frame-accurate seeking and a widget to play videos with sound. Based on [daio](https://github.com/danionella/daio) (video and audio reading with [PyAV](https://github.com/PyAV-Org/PyAV)) and [sounddevice](https://github.com/spatialaudio/python-sounddevice).
 
 <img width="321" height="191" alt="image" src="https://github.com/user-attachments/assets/426f5977-e0ba-4ae5-a2cc-599c017e44a6" />
 
