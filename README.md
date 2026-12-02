@@ -1,10 +1,10 @@
 # napari-pyav
 
+![Python Version](https://img.shields.io/badge/python-3.10+-blue)
 [![License MIT](https://img.shields.io/pypi/l/napari-pyav.svg?color=green)](https://github.com/danionella/napari-pyav/raw/main/LICENSE)
-[![Python Version](https://img.shields.io/pypi/pyversions/napari-pyav.svg?color=green)](https://python.org)
 [![PyPI](https://img.shields.io/pypi/v/napari-pyav.svg?color=green)](https://pypi.org/project/napari-pyav)
 [![Conda Version](https://img.shields.io/conda/v/danionella/napari_pyav)](https://anaconda.org/danionella/napari_pyav)
-[![tests](https://github.com/danionella/napari-pyav/workflows/tests/badge.svg)](https://github.com/danionella/napari-pyav/actions)
+[![tests](https://github.com/danionella/napari-pyav/actions/workflows/test_and_deploy.yml/badge.svg)](https://github.com/danionella/napari-pyav/actions/workflows/test_and_deploy.yml)
 [![napari hub](https://img.shields.io/endpoint?url=https://api.napari-hub.org/shields/napari-pyav)](https://napari-hub.org/plugins/napari-pyav)
 
 A [napari] plugin for fast video reading, frame-accurate seeking and a widget to play videos with sound. Based on [daio](https://github.com/danionella/daio) (video and audio reading with [PyAV](https://github.com/PyAV-Org/PyAV)) and [sounddevice](https://github.com/spatialaudio/python-sounddevice).
@@ -18,7 +18,7 @@ This [napari] plugin was generated with [Cookiecutter] using [@napari]'s [cookie
 
 ## Installation
 
-You can install `napari-pyav` via [pip]:
+Requires Python 3.10 or newer. You can install `napari-pyav` via [pip]:
 
     pip install napari-pyav
 
@@ -32,6 +32,15 @@ To install latest development version :
 
     pip install git+https://github.com/danionella/napari-pyav.git
 
+
+## Usage
+
+Open a video (`.mp4`) via File > Open, or drag and drop it onto the napari window. napari's built-in reader also opens
+`.mp4` files (by loading the whole video into memory), so napari may ask which reader to use: choose **AV plugin** (and
+tick "Remember this choice" to skip the question next time). Frames are then decoded only when shown.
+
+To play a video with its sound, open the widget via Plugins > AV player, select the video layer and press
+**Play with audio**. While playing, the viewer follows the audio, and dragging the frame slider moves playback.
 
 ## Contributing
 
