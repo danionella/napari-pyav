@@ -3,13 +3,13 @@ name = "napari-pyav"
 version = "0.2.0"
 description = "Fast video reader and video (+sound) player widget for napari, based on daio."
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "jlab.berlin" }, { email = "NOSPAM@example.com" }]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "Framework :: napari",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
@@ -44,7 +44,7 @@ napari-pyav = "napari_pyav:napari.yaml"
 "User Support" = "https://github.com/danionella/napari-pyav/issues"
 
 [build-system]
-requires = ["setuptools>=42.0.0", "wheel"]
+requires = ["setuptools>=77.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]

@@ -18,7 +18,7 @@ requirements:
   host:
     # build backend of pyproject.toml (pip runs without build isolation here; for newer Pythons, conda-forge's pip no
     # longer pulls these in)
-    - setuptools >=42
+    - setuptools >=77
     - wheel
     {% for dep in environment["dependencies"] %}
     - {{ dep.lower() }}
